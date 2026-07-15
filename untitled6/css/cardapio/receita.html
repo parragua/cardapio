@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo de Preparo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff4757;
+      --bg-color: #f1f2f6;
+      --card-bg: #ffffff;
+      --text-color: #2f3542;
+      --text-light: #747d8c;
+      --border-radius: 16px;
+      --shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .recipe-detail-container {
+      max-width: 700px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding-bottom: 30px;
+    }
+
+    .recipe-detail-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .recipe-detail-content {
+      padding: 30px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .btn-back:hover {
+      transform: translateX(-5px);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 10px 0;
+    }
+
+    .recipe-calories {
+      color: var(--primary-color);
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #f1f2f6;
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+
+    /* Lista estilizada para os Passos */
+    ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    li::marker {
+      color: var(--primary-color);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="recipe-detail-container">
+  <img id="recipe-img" class="recipe-detail-img" src="" alt="">
+
+  <div class="recipe-detail-content">
+    <a href="index.html" class="btn-back">
+      <i class="fa-solid fa-arrow-left"></i> Voltar ao Cardápio
+    </a>
+
+    <h1 id="recipe-title">Carregando...</h1>
+    <div class="recipe-calories">
+      <i class="fa-solid fa-fire"></i> <span id="recipe-kcal">0</span> kcal
+    </div>
+
+    <p id="recipe-desc" style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6;"></p>
+
+    <h2>
+      <i class="fa-solid fa-basket-shopping" style="color: var(--primary-color); margin-right: 8px;"></i>
+      Ingredientes
+    </h2>
+    <ul id="ingredients-list" style="padding-left: 20px; line-height: 1.8; font-size: 1.05rem; margin-bottom: 30px;">
+    </ul>
+
+    <h3><i class="fa-solid fa-list-check" style="color: var(--primary-color); margin-right: 8px;"></i> Modo de Preparo</h3>
+    <ol id="instructions-list">
+    </ol>
+  </div>
+</div>
+
+<script>
+
+  // Copiamos a base de dados aqui também para termos acesso aos passos
+  // Em aplicações reais usaríamos uma API ou arquivo JSON externo
+  const recipes = [
+    {
+      id: 1,
+      name: "Hambúrguer Artesanal",
+      description: "Delicioso hambúrguer bovino grelhado de 180g, queijo cheddar derretido e molho especial.",
+      calories: 650,
+      image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80",
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "Modele a carne moída em formato de hambúrguer (180g) e tempere ambos os lados com sal e pimenta-do-reino a gosto.",
+        "Aqueça uma frigideira ou grelha em fogo alto com um fio de óleo.",
+        "Grelhe o hambúrguer por cerca de 3 a 4 minutos de cada lado para um ponto suculento.",
+        "Coloque a fatia de queijo cheddar por cima do hambúrguer no último minuto e abafe com uma tampa para derreter.",
+        "Toste as bandas do pão de hambúrguer na manteiga.",
+        "Monte o hambúrguer passando o seu molho especial no pão, colocando a carne com o queijo derretido e feche."
+      ]
+    },
+    {
+      id: 2,
+      name: "Salada de Grão de Bico",
+      description: "Mix refrescante de grão-de-bico, tomate cereja, pepino, cebola roxa e azeite extravirgem.",
+      calories: 280,
+      image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80",
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "Escorra e lave bem o grão-de-bico cozido.",
+        "Pique o tomate cereja ao meio, o pepino em cubos pequenos e a cebola roxa em fatias finas.",
+        "Numa tigela grande, misture o grão-de-bico com os vegetais picados.",
+        "Tempere com azeite de oliva extravirgem, suco de limão espremido na hora, sal e pimenta-do-reino.",
+        "Adicione salsa ou coentros picados por cima antes de servir refrescante."
+      ]
+    },
+    {
+      id: 3,
+      name: "Petit Gâteau",
+      description: "Bolinho quente de chocolate com casca firme e recheio cremoso, acompanhado de sorvete.",
+      calories: 450,
+      image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80",
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "Derreta o chocolate meio amargo junto com a manteiga em banho-maria ou no micro-ondas.",
+        "Bata as gemas, os ovos inteiros e o açúcar com um batedor até obter uma mistura clara.",
+        "Incorpore o chocolate derretido na mistura de ovos.",
+        "Peneire a farinha de trigo sobre a massa e misture delicadamente até ficar homogéneo.",
+        "Unte forminhas individuais com manteiga e chocolate em pó, e distribua a massa.",
+        "Asse em forno pré-aquecido a 200°C por exatamente 5 a 8 minutos (as laterais devem estar assadas e o meio mole).",
+        "Desenforme ainda quente diretamente no prato e sirva com uma bola de sorvete de baunilha."
+      ]
+    },
+    {
+      id: 4,
+      name: "Strogonoff de Cogumelos",
+      description: "Estrogonofe cremoso de cogumelos Paris e Shimeji feito com creme de aveia culinário.",
+      calories: 380,
+      image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80",
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "Limpe os cogumelos com um pano húmido e corte-os em lâminas.",
+        "Refogue a cebola e o alho picados no azeite até dourarem.",
+        "Adicione os cogumelos na panela e deixe dourar bem até que soltem a água e comecem a grelhar.",
+        "Adicione o extrato de tomate, a mostarda e mexa bem.",
+        "Despeje o creme de aveia culinário (ou outro creme vegetal de sua preferência) e misture em fogo brando.",
+        "Ajuste o sal e finalize com batata palha para acompanhar."
+      ]
+    },
+    {
+      id: 5,
+      name: "Costela ao Molho Barbecue",
+      description: "Costela de porco assada lentamente no forno até soltar do osso, regada com molho barbecue.",
+      calories: 850,
+      image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
+
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "Retire a membrana fina da parte de trás da costela de porco.",
+        "Tempere generosamente a costela com uma mistura de sal, alho em pó, cebola em pó e páprica defumada (dry rub).",
+        "Embrulhe bem a costela em duas camadas de papel alumínio.",
+        "Asse em forno pré-aquecido a 160°C por cerca de 2h30 a 3 horas, até a carne estar extremamente macia.",
+        "Abra o papel alumínio com cuidado, pincele uma camada generosa de molho barbecue por toda a carne.",
+        "Leve de volta ao forno (destapada) a 200°C ou no modo grill por 10 a 15 minutos até caramelizar."
+      ]
+    },
+    {
+      id: 6,
+      name: "Mousse de Maracujá Vegano",
+      description: "Sobremesa leve feita com leite de coco condensado caseiro e suco concentrado de maracujá.",
+      calories: 180,
+      image: "https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&w=500&q=80",
+      ingredients: [
+        "180g de carne moída (blend de fraldinha ou costela)",
+        "1 pão de hambúrguer (brioche ou australiano)",
+        "1 fatia de queijo cheddar",
+        "1 colher de sopa de manteiga",
+        "Sal e pimenta-do-reino a gosto",
+        "Molho especial a gosto"
+      ],
+      instructions: [
+        "No liquidificador, adicione o leite de coco condensado e o suco de maracujá concentrado.",
+        "Bata tudo em velocidade máxima por cerca de 3 a 5 minutos até obter uma consistência bem cremosa.",
+        "Distribua o mousse em tacinhas individuais.",
+        "Leve ao frigorífico (geladeira) por pelo menos 3 horas para firmar.",
+        "Antes de servir, decore o topo de cada taça com sementes de maracujá fresco para dar textura."
+      ]
+    }
+  ];
+
+  // 1. Pegar o ID da receita que veio na URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const recipeId = parseInt(urlParams.get('id'), 10);
+
+  // 2. Encontrar a receita correspondente
+  const recipe = recipes.find(r => r.id === recipeId);
+
+  // 3. Se a receita existir, preenche a tela
+  if (recipe) {
+    document.getElementById("recipe-title").textContent = recipe.name;
+    document.getElementById("recipe-kcal").textContent = recipe.calories;
+    document.getElementById("recipe-desc").textContent = recipe.description;
+    document.getElementById("recipe-img").src = recipe.image;
+    document.getElementById("recipe-img").alt = recipe.name;
+
+    const ingredientsContainer = document.getElementById("ingredients-list");
+    recipe.ingredients.forEach(ingredient => {
+      const li = document.createElement("li");
+      li.textContent = ingredient;
+      ingredientsContainer.appendChild(li);
+    });
+
+    // Insere os passos da receita
+    const listContainer = document.getElementById("instructions-list");
+    recipe.instructions.forEach(step => {
+      const li = document.createElement("li");
+      li.textContent = step;
+      listContainer.appendChild(li);
+    });
+  } else {
+    // Se a receita não for encontrada
+    document.getElementById("recipe-title").textContent = "Receita não encontrada!";
+  }
+</script>
+</body>
+</html>

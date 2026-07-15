@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>titulo</h1>
+  <p>sem texto ainda</p>
+</header>
+
+<div class="container">
+  <aside class="filters-sidebar">
+    <div class="filter-section">
+      <h3>Buscar</h3>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Digite o nome do prato...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>Calorias Máximas</h3>
+      <div class="range-container">
+        <input type="range" id="calorie-range" class="range-slider" min="100" max="1000" step="50" value="1000">
+        <div class="range-values">
+          <span>100 kcal</span>
+          <span id="calorie-val">1000 kcal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>Categorias</h3>
+      <div class="category-buttons">
+        <button class="category-btn active" data-category="todos">
+          <i class="fa-solid fa-utensils"></i> Todos
+        </button>
+        <button class="category-btn" data-category="vegetariano">
+          <i class="fa-solid fa-leaf"></i> Vegetariano
+        </button>
+        <button class="category-btn" data-category="vegano">
+          <i class="fa-solid fa-seedling"></i> Vegano
+        </button>
+        <button class="category-btn" data-category="doce">
+          <i class="fa-solid fa-cookie-bite"></i> Doces
+        </button>
+        <button class="category-btn" data-category="salgado">
+          <i class="fa-solid fa-pizza-slice"></i> Salgados
+        </button>
+        <button class="category-btn" data-category="carnes">
+          <i class="fa-solid fa-drumstick-bite"></i> Carnes
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="menu-content">
+    <div class="recipe-grid" id="recipe-grid">
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p>Acompanhe nossas novidades nas redes sociais!</p>
+  <div class="social-icons">
+    <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">
+      <i class="fa-brands fa-facebook-f"></i>
+    </a>
+    <a href="https://wa.me/5551999999999" target="_blank" class="social-link" title="WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://tiktok.com" target="_blank" class="social-link" title="TikTok">
+      <i class="fa-brands fa-tiktok"></i>
+    </a>
+  </div>
+</footer>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>
